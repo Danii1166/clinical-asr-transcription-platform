@@ -1,0 +1,46 @@
+:root {
+  --teal: #1f7a6c;
+  --teal-deep: #145a50;
+  --charcoal: #1c2422;
+  --charcoal-soft: #2c3835;
+  --slate: #4a5854;
+  --muted: #6a7874;
+  --fog: #e8f1ee;
+  --mist: #f3f7f5;
+  --paper: #f7faf8;
+  --ink: #18201e;
+  --amber: #d4a017;
+  --danger: #b42318;
+  --font-display: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--fog);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a {
+  color: var(--teal-deep);
+}
