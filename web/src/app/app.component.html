@@ -1,0 +1,66 @@
+<div class="shell">
+  <header class="hero">
+    <div class="hero__brand">
+      <h1>Transcription Platform</h1>
+      <p class="lede">
+        Multi-provider orchestration with evidence-mapped clinical summaries.
+      </p>
+    </div>
+    <div class="hero__status" [attr.data-online]="apiOnline()">
+      <span class="dot"></span>
+      @if (apiOnline() === true) {
+        Connected
+      } @else if (apiOnline() === false) {
+        API offline
+      } @else {
+        Checking…
+      }
+    </div>
+  </header>
+
+  @if (error()) {
+    <div class="banner" role="alert">{{ error() }}</div>
+  }
+
+  <main class="layout">
+    <section class="rail">
+      <app-start-job-form
+        [providers]="providers()"
+        [busy]="creating()"
+        (start)="onStart($event)" />
+      <app-job-list
+        [jobs]="jobs()"
+        [selectedId]="selected()?.id ?? null"
+        (selectJob)="onSelect($event)" />
+    </section>
+
+    <section class="workspace">
+      @if (selected(); as job) {
+        <div class="workspace__grid">
+          <app-transcript-viewer
+            [segments]="job.segments"
+            [fullText]="job.fullText"
+            [evidence]="job.summary?.evidence ?? []"
+            [activeEvidence]="activeEvidence()" />
+          <app-summary-panel
+            [summary]="job.summary"
+            [canGenerate]="statusLabel(job.status) === 'Completed'"
+            [busy]="summarizing()"
+            [activeEvidence]="activeEvidence()"
+            (generate)="onGenerateSummary()"
+            (focusEvidence)="activeEvidence.set($event)" />
+        </div>
+      } @else {
+        <div class="placeholder">
+          <h2>Select or start a job</h2>
+          <p>
+            Completed transcripts appear as timed speaker segments. Generate a summary to highlight
+            chief complaint, assessment, and plan evidence in the source dialogue.
+          </p>
+        </div>
+      }
+    </section>
+  </main>
+</div>
+
+<router-outlet />
