@@ -1,0 +1,30 @@
+<form class="form" (ngSubmit)="submit()">
+  <header>
+    <h2>Start transcription</h2>
+    <p>Provide an audio filename and choose an ASR provider to start the job.</p>
+  </header>
+
+  <label>
+    <span>Audio filename</span>
+    <input
+      name="fileName"
+      [(ngModel)]="fileName"
+      type="text"
+      autocomplete="off"
+      required
+      placeholder="encounter-2024-03-12.wav" />
+  </label>
+
+  <label>
+    <span>Provider</span>
+    <select name="provider" [(ngModel)]="provider">
+      @for (p of providers; track p.name) {
+        <option [value]="p.name">{{ p.name }}</option>
+      }
+    </select>
+  </label>
+
+  <button type="submit" class="cta" [disabled]="busy || !fileName.trim()">
+    {{ busy ? 'Transcribing…' : 'Start job' }}
+  </button>
+</form>

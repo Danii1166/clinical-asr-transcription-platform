@@ -1,0 +1,31 @@
+<div class="panel">
+  <header class="panel__head">
+    <h2>Jobs</h2>
+    <span class="count">{{ jobs.length }}</span>
+  </header>
+
+  @if (jobs.length === 0) {
+    <p class="empty">No transcription jobs yet. Start one with a clinical audio filename.</p>
+  } @else {
+    <ul class="jobs">
+      @for (job of jobs; track job.id) {
+        <li>
+          <button
+            type="button"
+            class="job"
+            [class.job--active]="job.id === selectedId"
+            (click)="selectJob.emit(job.id)">
+            <span class="job__name">{{ job.fileName }}</span>
+            <span class="job__meta">
+              <span class="pill" [ngClass]="'pill--' + statusLabel(job.status).toLowerCase()">
+                {{ statusLabel(job.status) }}
+              </span>
+              <span>{{ providerLabel(job.provider) }}</span>
+              <span>{{ job.createdAt | date: 'short' }}</span>
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,99 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+}
+
+.panel__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+}
+
+.count {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.jobs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  overflow: auto;
+}
+
+.job {
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 0.35rem;
+  padding: 0.7rem 0.75rem;
+  cursor: pointer;
+  color: inherit;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--teal) 8%, transparent);
+    border-color: color-mix(in srgb, var(--teal) 25%, transparent);
+  }
+
+  &--active {
+    background: color-mix(in srgb, var(--teal) 14%, transparent);
+    border-color: var(--teal);
+    transform: translateX(2px);
+  }
+}
+
+.job__name {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  word-break: break-word;
+}
+
+.job__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.2rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--charcoal-soft);
+  color: var(--paper);
+
+  &--completed { background: var(--teal); }
+  &--running { background: var(--amber); color: var(--charcoal); }
+  &--failed { background: var(--danger); }
+  &--pending { background: var(--slate); }
+}
