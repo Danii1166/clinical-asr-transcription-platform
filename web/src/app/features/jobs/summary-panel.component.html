@@ -1,0 +1,43 @@
+<aside class="summary">
+  <header>
+    <h2>Clinical summary</h2>
+    <p>Summary sections with evidence linked to transcript offsets.</p>
+  </header>
+
+  @if (!summary) {
+    <div class="empty-state">
+      <p>No summary yet for this encounter.</p>
+      <button type="button" class="cta" [disabled]="!canGenerate || busy" (click)="generate.emit()">
+        {{ busy ? 'Generating…' : 'Generate summary' }}
+      </button>
+    </div>
+  } @else {
+    <div class="sections">
+      @for (section of sections(); track section.key) {
+        <article class="section">
+          <h3>{{ section.title }}</h3>
+          <p>{{ section.body || '—' }}</p>
+          @if (evidenceFor(section.key).length) {
+            <ul class="evidence">
+              @for (span of evidenceFor(section.key); track $index) {
+                <li>
+                  <button
+                    type="button"
+                    class="evidence__btn"
+                    [class.evidence__btn--active]="activeEvidence === span"
+                    (click)="toggle(span)">
+                    <span class="claim">“{{ span.claim }}”</span>
+                    <span class="meta">
+                      chars {{ span.charStart }}–{{ span.charEnd }}
+                      · {{ (span.confidence * 100) | number: '1.0-0' }}%
+                    </span>
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </article>
+      }
+    </div>
+  }
+</aside>
