@@ -1,0 +1,19 @@
+@ClinicalAsr.Api_HostAddress = http://localhost:5089
+
+GET {{ClinicalAsr.Api_HostAddress}}/health
+Accept: application/json
+
+###
+
+POST {{ClinicalAsr.Api_HostAddress}}/api/jobs
+Content-Type: application/json
+
+{
+  "fileName": "visit-2024-03-12.wav",
+  "provider": "Mock"
+}
+
+###
+
+GET {{ClinicalAsr.Api_HostAddress}}/api/jobs
+Accept: application/json
